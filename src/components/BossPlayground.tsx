@@ -36,24 +36,44 @@ const DODGE_QUIPS = [
   'Inbox Locked for 24 Hours',
 ];
 
-const GIFTS = [
+interface GiftItem {
+  id: string;
+  sender: string;
+  title: string;
+  subtitle: string;
+  image?: string;
+  caption: string;
+}
+
+const GIFTS: GiftItem[] = [
   {
-    id: 'crown',
-    label: 'First Edition',
-    title: 'Royal Crest Mode',
-    desc: 'Activates the custom golden Northons crest across your hero tribute.',
+    id: 'aman',
+    sender: 'Aman',
+    title: 'Gift from Aman',
+    subtitle: 'Handpicked from Ahmedabad',
+    caption: 'Aman’s gift image is on the way — stay tuned!',
   },
   {
-    id: 'chill',
-    label: 'Second Edition',
-    title: '24-Hour Off-Grid Pass',
-    desc: 'Zero urgent pings from Ahmedabad. Full permission to unplug in the United Kingdom.',
+    id: 'hetanshi',
+    sender: 'Hetanshi',
+    title: 'Gift from Hetanshi',
+    subtitle: 'Wrapped with care',
+    caption: 'Hetanshi’s gift image is on the way — stay tuned!',
   },
   {
-    id: 'luck',
-    label: 'Third Edition',
-    title: 'Studio Momentum',
-    desc: 'Every pitch lands, every edit flows, and every deadline feels effortless.',
+    id: 'dhruva',
+    sender: 'Dhruva',
+    title: 'Gift from Dhruva',
+    subtitle: 'Luxury Sea Edition',
+    image: '/gifts/dhruva-gift.jpg',
+    caption: 'For Carlos! Smooth sailing and big celebrations ahead — from Dhruva.',
+  },
+  {
+    id: 'kushraj',
+    sender: 'Kushraj',
+    title: 'Gift from Kushraj',
+    subtitle: 'Special birthday drop',
+    caption: 'Kushraj’s gift image is on the way — stay tuned!',
   },
 ];
 
@@ -90,7 +110,7 @@ function IconCompass() {
   );
 }
 
-function GiftSvg({ id, open }: { id: string; open: boolean }) {
+function GiftSvg({ open }: { open: boolean }) {
   if (!open) {
     return (
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -101,24 +121,12 @@ function GiftSvg({ id, open }: { id: string; open: boolean }) {
       </svg>
     );
   }
-  if (id === 'crown') {
-    return (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M3 18h18M4 15l2-9 6 5 6-5 2 9H4z" />
-      </svg>
-    );
-  }
-  if (id === 'chill') {
-    return (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M12 3a9 9 0 1 0 9 9" />
-        <path d="M12 7v5l3 3" />
-      </svg>
-    );
-  }
   return (
     <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <polygon points="12 2 15 9 22 9.5 16.5 14.5 18 21.5 12 17.8 6 21.5 7.5 14.5 2 9.5 9 9" />
+      <path d="M4 12h16v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-8z" />
+      <path d="M12 12v9" />
+      <path d="M2 7l18-3 .8 3.8-18 3z" />
+      <polygon points="12 2 13.4 5 16.5 5.4 14.2 7.5 14.8 10.6 12 9 9.2 10.6 9.8 7.5 7.5 5.4 10.6 5" />
     </svg>
   );
 }
@@ -134,6 +142,9 @@ export const BossPlayground: React.FC<BossPlaygroundProps> = ({
   const [zenMode, setZenMode] = useState(false);
   const [oracleIdx, setOracleIdx] = useState(0);
   const [openedGifts, setOpenedGifts] = useState<Record<string, boolean>>({});
+  const [activeGift, setActiveGift] = useState<GiftItem | null>(null);
+  const [boxStage, setBoxStage] = useState<'opening' | 'revealed'>('opening');
+  const giftTimerRef = useRef<number | null>(null);
   const [statusLine, setStatusLine] = useState(
     `Studio controls unlocked for ${bossName} — tap any tile below.`
   );
@@ -194,18 +205,33 @@ export const BossPlayground: React.FC<BossPlaygroundProps> = ({
     setStatusLine(ORACLE_LINES[next]);
   };
 
-  const openGift = (id: string) => {
-    if (openedGifts[id]) return;
+  const openGift = (gift: GiftItem) => {
+    if (giftTimerRef.current !== null) {
+      window.clearTimeout(giftTimerRef.current);
+    }
     playStampSound(soundEnabled);
-    launchConfetti(0.5, 0.62, 55);
-    setOpenedGifts((prev) => ({ ...prev, [id]: true }));
-    if (id === 'crown' && !crownUnlocked) {
+    setOpenedGifts((prev) => ({ ...prev, [gift.id]: true }));
+    if (!crownUnlocked) {
       onUnlockCrown();
     }
-    const found = GIFTS.find((g) => g.id === id);
-    if (found) {
-      setStatusLine(`Unlocked ${found.title} — ${found.desc}`);
+    setActiveGift(gift);
+    setBoxStage('opening');
+    setStatusLine(`Opening ${gift.title}...`);
+
+    giftTimerRef.current = window.setTimeout(() => {
+      setBoxStage('revealed');
+      playFanfareSound(soundEnabled);
+      launchConfetti(0.5, 0.45, 95);
+      setStatusLine(`Unwrapped ${gift.title} — ${gift.caption}`);
+    }, 580);
+  };
+
+  const closeGiftModal = () => {
+    if (giftTimerRef.current !== null) {
+      window.clearTimeout(giftTimerRef.current);
+      giftTimerRef.current = null;
     }
+    setActiveGift(null);
   };
 
   const triggerDodge = () => {
@@ -348,10 +374,10 @@ export const BossPlayground: React.FC<BossPlaygroundProps> = ({
           </button>
         </div>
 
-        {/* 3 Unwrappable Borderless Gifts */}
+        {/* 4 Unwrappable Teammate Gifts */}
         <div className="awards-wrap">
-          <h3 className="awards-heading">Unwrap Your Editions</h3>
-          <div className="gifts-grid">
+          <h3 className="awards-heading">Unwrap Your Gifts</h3>
+          <div className="gifts-grid gifts-grid-four">
             {GIFTS.map((gift) => {
               const isOpen = !!openedGifts[gift.id];
               return (
@@ -359,24 +385,112 @@ export const BossPlayground: React.FC<BossPlaygroundProps> = ({
                   key={gift.id}
                   type="button"
                   className={`gift-box ${isOpen ? 'is-unwrapped' : ''}`}
-                  onClick={() => openGift(gift.id)}
-                  aria-pressed={isOpen}
+                  onClick={() => openGift(gift)}
                 >
                   <span className="gift-icon">
-                    <GiftSvg id={gift.id} open={isOpen} />
+                    <GiftSvg open={isOpen} />
                   </span>
-                  <span className="gift-title">{isOpen ? gift.title : gift.label}</span>
-                  {isOpen ? (
-                    <span className="gift-desc">{gift.desc}</span>
-                  ) : (
-                    <span className="gift-cta">Tap to unwrap</span>
-                  )}
+                  <span className="gift-title">{gift.title}</span>
+                  <span className="gift-cta">
+                    {isOpen ? 'View Gift Again' : 'Tap to unwrap'}
+                  </span>
                 </button>
               );
             })}
           </div>
         </div>
       </div>
+
+      {/* Animated Gift Box Image Reveal Modal */}
+      {activeGift && (
+        <div
+          className="gift-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeGift.title}
+          onClick={closeGiftModal}
+        >
+          <div
+            className={`gift-modal-card ${boxStage === 'revealed' ? 'is-revealed' : ''}`}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="gift-modal-head">
+              <div>
+                <span className="eyebrow-clean">{activeGift.subtitle}</span>
+                <h3 className="gift-modal-title">{activeGift.title}</h3>
+              </div>
+              <button
+                type="button"
+                className="game-close-btn"
+                onClick={closeGiftModal}
+                aria-label="Close gift"
+              >
+                ×
+              </button>
+            </div>
+
+            {boxStage === 'opening' ? (
+              <div className="gift-box-stage" aria-live="polite">
+                <svg
+                  viewBox="0 0 180 180"
+                  className="gift-anim-svg"
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <linearGradient id="gbox-body" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#2b7eff" />
+                      <stop offset="100%" stopColor="#0a299e" />
+                    </linearGradient>
+                    <linearGradient id="gbox-lid" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#3b8bff" />
+                      <stop offset="100%" stopColor="#144ce0" />
+                    </linearGradient>
+                  </defs>
+                  {/* Gift Box Base */}
+                  <g className="gbox-base">
+                    <rect x="34" y="78" width="112" height="78" rx="12" fill="url(#gbox-body)" />
+                    <rect x="82" y="78" width="16" height="78" fill="#ffd166" />
+                  </g>
+                  {/* Animated Popping Lid + Bow */}
+                  <g className="gbox-lid">
+                    <rect x="26" y="54" width="128" height="26" rx="8" fill="url(#gbox-lid)" />
+                    <rect x="82" y="54" width="16" height="26" fill="#ffd166" />
+                    <path
+                      d="M90 54 C70 30, 50 40, 62 54 C72 54, 82 54, 90 54 Z"
+                      fill="#ffd166"
+                    />
+                    <path
+                      d="M90 54 C110 30, 130 40, 118 54 C108 54, 98 54, 90 54 Z"
+                      fill="#ffd166"
+                    />
+                  </g>
+                </svg>
+                <p className="gift-opening-text">Unwrapping {activeGift.title}...</p>
+              </div>
+            ) : (
+              <div className="gift-reveal-stage">
+                {activeGift.image ? (
+                  <div className="gift-reveal-img-wrap">
+                    <img
+                      src={activeGift.image}
+                      alt={activeGift.title}
+                      className="gift-reveal-img"
+                    />
+                  </div>
+                ) : (
+                  <div className="gift-placeholder-box">
+                    <span className="gift-icon">
+                      <GiftSvg open />
+                    </span>
+                    <p>{activeGift.caption}</p>
+                  </div>
+                )}
+                <p className="gift-reveal-caption">{activeGift.caption}</p>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
     </section>
   );
 };
