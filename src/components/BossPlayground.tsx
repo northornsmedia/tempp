@@ -57,8 +57,9 @@ const GIFTS: GiftItem[] = [
     id: 'hetanshi',
     sender: 'Hetanshi',
     title: 'Gift from Hetanshi',
-    subtitle: 'Wrapped with care',
-    caption: 'Hetanshi’s gift image is on the way — stay tuned!',
+    subtitle: 'Purr-fect Birthday Selfie',
+    image: '/gifts/hetanshi-gift.jpg',
+    caption: 'Meow, meow! Have a paws-itively amazing birthday, Carlos — from Hetanshi!',
   },
   {
     id: 'dhruva',
