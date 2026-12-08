@@ -208,7 +208,7 @@ export function App() {
             </div>
             <h3 className="deal-card-title">Miles Apart, One Vision</h3>
             <p className="deal-card-body">
-              From studio brainstorms in India to big launches in the United Kingdom — cheers to an iconic year ahead for Northons Media, Carlos.
+              Happy Birthday, Carlos! Hope you have a wonderful time celebrating today. Grateful for everything you do, and wishing you lots of success and all the best for the exciting new chapter ahead!
             </p>
           </div>
         ),
