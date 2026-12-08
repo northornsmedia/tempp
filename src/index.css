@@ -1139,7 +1139,77 @@ body {
   letter-spacing: 0.04em;
 }
 
-/* === London Skyline Fireworks Finale (Full-Bleed, Zero Borders) === */
+/* === One Big Office Vision Section === */
+.office-section {
+  padding-top: 72px;
+  padding-bottom: 56px;
+}
+
+.office-header {
+  text-align: center;
+  max-width: 740px;
+  margin: 0 auto 32px;
+}
+
+.office-sub {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.office-photo-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  border: none;
+  padding: 0;
+  border-radius: 26px;
+  overflow: hidden;
+  background: #02083d;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 32px 72px rgba(0, 4, 42, 0.65),
+    0 0 90px rgba(29, 98, 252, 0.2);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.office-photo-frame:hover {
+  transform: translateY(-4px) scale(1.008);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 38px 84px rgba(0, 4, 42, 0.72),
+    0 0 110px rgba(255, 209, 102, 0.18);
+}
+
+.office-photo-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.office-photo-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(0, 1, 44, 0.36) 0%,
+    rgba(0, 1, 44, 0) 28%
+  );
+}
+
+.office-caption {
+  margin-top: 18px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  letter-spacing: 0.01em;
+}
+
+/* === United Kingdom Skyline Fireworks Finale (Full-Bleed, Zero Borders) === */
 .finale-section {
   padding-top: 24px;
 }

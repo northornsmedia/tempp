@@ -6,6 +6,7 @@ import { LondonBridge } from './components/LondonBridge';
 import { BirthdayCake } from './components/BirthdayCake';
 import { BossPlayground } from './components/BossPlayground';
 import { CardDeal, type DealCard } from './components/CardDeal';
+import { OfficeVision } from './components/OfficeVision';
 import { FireworksFinale } from './components/FireworksFinale';
 import {
   launchConfetti,
@@ -295,6 +296,7 @@ export function App() {
             <a href="#cake">Wish</a>
             <a href="#vip">Suite</a>
             <a href="#cards">The Team</a>
+            <a href="#office">Together</a>
             <a href="#fireworks">Skyline</a>
           </nav>
         )}
@@ -417,6 +419,7 @@ export function App() {
               </p>
             </div>
           </CardDeal>
+          <OfficeVision soundEnabled={soundEnabled} />
           <FireworksFinale bossName="Carlos" soundEnabled={soundEnabled} />
         </main>
       )}
