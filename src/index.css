@@ -1463,6 +1463,8 @@ body {
 }
 
 .party-stage-card {
+  position: relative;
+  overflow: hidden;
   border-radius: 28px;
   padding: clamp(32px, 5vw, 56px) clamp(22px, 4vw, 48px);
   background: radial-gradient(
@@ -1475,10 +1477,48 @@ body {
     inset 0 1px 0 rgba(255, 130, 160, 0.22),
     0 32px 80px rgba(32, 0, 14, 0.65);
   text-align: center;
+}
+
+.party-stage-inner {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 16px;
+  max-width: 660px;
+  margin: 0 auto;
+}
+
+.party-side-cutout {
+  position: absolute;
+  bottom: 0;
+  width: clamp(120px, 18vw, 220px);
+  height: auto;
+  pointer-events: none;
+  z-index: 1;
+  filter: drop-shadow(0 14px 28px rgba(0, 0, 16, 0.65));
+  opacity: 0.94;
+}
+
+.party-side-left {
+  left: clamp(4px, 1.5vw, 18px);
+}
+
+.party-side-right {
+  right: clamp(4px, 1.5vw, 18px);
+  transform: scaleX(-1);
+}
+
+@media (max-width: 760px) {
+  .party-stage-card {
+    padding-bottom: 148px;
+  }
+
+  .party-side-cutout {
+    width: 118px;
+    opacity: 0.88;
+  }
 }
 
 .party-eyebrow {

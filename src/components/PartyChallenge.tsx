@@ -125,50 +125,65 @@ export const PartyChallenge: React.FC<PartyChallengeProps> = ({
     <section className="section-block party-finale-section" id="party">
       <div className="section-inner">
         <div className="party-stage-card">
-          <span className="party-eyebrow">Final Challenge · Northons Media</span>
-          <h2 className="party-title">
-            Get Your Cursor on the Red Button —{' '}
-            <span className="party-title-red">
-              Or You Owe Us a Party, {bossName}
-            </span>
-          </h2>
-          <p className="party-sub" role="status" aria-live="polite">
-            {dodge.surrendered
-              ? `Deal sealed after ${dodge.attempts} misses! ${bossName} officially owes Aman, Hetanshi, Dhruva & Kushraj a grand birthday party.`
-              : dodge.escaped
-                ? `${dodge.attempts} miss${dodge.attempts === 1 ? '' : 'es'} so far — keep chasing! It flees across the entire screen before your cursor gets close.`
-                : 'Simple rules: land your cursor on the big red tab below. If you can’t catch it, the birthday party is officially on you!'}
-          </p>
+          <img
+            src="/party-guard.png"
+            alt=""
+            aria-hidden="true"
+            className="party-side-cutout party-side-left"
+          />
+          <img
+            src="/party-guard.png"
+            alt=""
+            aria-hidden="true"
+            className="party-side-cutout party-side-right"
+          />
 
-          <div className="party-actions">
-            <button
-              ref={dodgeBtnRef}
-              type="button"
-              className={`btn-big-red ${dodge.escaped ? 'is-roaming' : ''}`}
-              onMouseEnter={(e) => evadeFrom(e.clientX, e.clientY)}
-              onPointerDown={(e) => {
-                e.preventDefault();
-                evadeFrom(e.clientX, e.clientY);
-              }}
-              onClick={(e) => evadeFrom(e.clientX, e.clientY)}
-              style={
-                dodge.escaped
-                  ? { left: `${dodge.x}px`, top: `${dodge.y}px` }
-                  : undefined
-              }
-            >
-              {DODGE_QUIPS[dodge.quipIdx]}
-            </button>
+          <div className="party-stage-inner">
+            <span className="party-eyebrow">Final Challenge · Northons Media</span>
+            <h2 className="party-title">
+              Get Your Cursor on the Red Button —{' '}
+              <span className="party-title-red">
+                Or You Owe Us a Party, {bossName}
+              </span>
+            </h2>
+            <p className="party-sub" role="status" aria-live="polite">
+              {dodge.surrendered
+                ? `Deal sealed after ${dodge.attempts} misses! ${bossName} officially owes Aman, Hetanshi, Dhruva & Kushraj a grand birthday party.`
+                : dodge.escaped
+                  ? `${dodge.attempts} miss${dodge.attempts === 1 ? '' : 'es'} so far — keep chasing! It flees across the entire screen before your cursor gets close.`
+                  : 'Simple rules: land your cursor on the big red tab below. If you can’t catch it, the birthday party is officially on you!'}
+            </p>
 
-            {dodge.escaped && dodge.attempts >= 3 && (
+            <div className="party-actions">
               <button
+                ref={dodgeBtnRef}
                 type="button"
-                className="btn-white"
-                onClick={acceptPartyBet}
+                className={`btn-big-red ${dodge.escaped ? 'is-roaming' : ''}`}
+                onMouseEnter={(e) => evadeFrom(e.clientX, e.clientY)}
+                onPointerDown={(e) => {
+                  e.preventDefault();
+                  evadeFrom(e.clientX, e.clientY);
+                }}
+                onClick={(e) => evadeFrom(e.clientX, e.clientY)}
+                style={
+                  dodge.escaped
+                    ? { left: `${dodge.x}px`, top: `${dodge.y}px` }
+                    : undefined
+                }
               >
-                Fine, I’ll Give the Party ({dodge.attempts} misses)
+                {DODGE_QUIPS[dodge.quipIdx]}
               </button>
-            )}
+
+              {dodge.escaped && dodge.attempts >= 3 && (
+                <button
+                  type="button"
+                  className="btn-white"
+                  onClick={acceptPartyBet}
+                >
+                  Fine, I’ll Give the Party ({dodge.attempts} misses)
+                </button>
+              )}
+            </div>
           </div>
         </div>
       </div>
