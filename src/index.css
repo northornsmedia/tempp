@@ -1067,9 +1067,9 @@ body {
   cursor: pointer;
   box-shadow: 0 10px 26px rgba(201, 24, 74, 0.35);
   transition:
-    left 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    top 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.18s ease;
+    left 0.13s ease-out,
+    top 0.13s ease-out,
+    transform 0.12s ease;
 }
 
 .btn-danger-dodge.is-roaming {
