@@ -20,7 +20,7 @@ const CANDLES = [
 ];
 
 const BOSS_FORTUNES = [
-  'Wish sealed: effortless wins across London and Ahmedabad all year long.',
+  'Wish sealed: effortless wins across the United Kingdom and Ahmedabad all year long.',
   'Wish sealed: every bold pitch lands gold and every espresso hits peak perfection.',
   'Wish sealed: clear skies over the Thames, bold creativity, and unforgettable milestones.',
   'Wish sealed: zero unexpected revisions and a year of pure momentum for Northons Media.',

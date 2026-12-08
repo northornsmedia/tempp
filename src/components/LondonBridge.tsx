@@ -13,7 +13,7 @@ interface LondonBridgeProps {
 const TEAM_SENDERS = [
   {
     name: 'Aman',
-    note: 'Creative signal landed in London — wishing you a sharp, effortless year ahead, Carlos.',
+    note: 'Creative signal landed in the United Kingdom — wishing you a sharp, effortless year ahead, Carlos.',
   },
   {
     name: 'Hetanshi',
@@ -21,7 +21,7 @@ const TEAM_SENDERS = [
   },
   {
     name: 'Dhruva',
-    note: 'Express pulse arrived in London — zero revisions allowed today, Carlos.',
+    note: 'Express pulse arrived in the United Kingdom — zero revisions allowed today, Carlos.',
   },
   {
     name: 'Kushraj',
@@ -83,15 +83,15 @@ export const LondonBridge: React.FC<LondonBridgeProps> = ({
         <div className="bridge-header">
           <div className="bridge-title-group">
             <span className="eyebrow-clean">Northons Media · Live Link</span>
-            <h2 className="section-title">Ahmedabad to London</h2>
+            <h2 className="section-title">Ahmedabad to United Kingdom</h2>
             <p className="section-subtitle">
-              7,202 kilometres apart, celebrating on one frequency. Select anyone on the team to fire a live birthday pulse straight to {bossName} in London.
+              7,202 kilometres apart, celebrating on one frequency. Select anyone on the team to fire a live birthday pulse straight to {bossName} in the United Kingdom.
             </p>
           </div>
 
           <div className="city-clocks">
             <div className="city-clock">
-              <span className="city-label">London · UK</span>
+              <span className="city-label">United Kingdom</span>
               <span className="city-time">{londonTime}</span>
             </div>
             <div className="city-divider" aria-hidden="true" />
@@ -108,7 +108,7 @@ export const LondonBridge: React.FC<LondonBridgeProps> = ({
             viewBox="0 0 880 280"
             className="bridge-svg"
             role="img"
-            aria-label="Interactive animated signal arc from Ahmedabad to London"
+            aria-label="Interactive animated signal arc from Ahmedabad to United Kingdom"
           >
             <defs>
               <linearGradient id="arc-grad" x1="1" y1="0" x2="0" y2="0">
@@ -199,7 +199,7 @@ export const LondonBridge: React.FC<LondonBridgeProps> = ({
               clipPath="url(#london-carlos-clip)"
             />
             <text x="160" y="92" textAnchor="middle" className="map-city-title">
-              LONDON
+              UNITED KINGDOM
             </text>
             <text x="160" y="174" textAnchor="middle" className="map-city-sub">
               {bossName}
@@ -240,8 +240,8 @@ export const LondonBridge: React.FC<LondonBridgeProps> = ({
 
           <div className="bridge-readout" role="status" aria-live="polite">
             {pulseKey > 0
-              ? `${TEAM_SENDERS[activeSenderIdx].note} (${arrivedCount} signal${arrivedCount === 1 ? '' : 's'} received in London)`
-              : 'Tap any name above to transmit a live birthday signal from Ahmedabad to London.'}
+              ? `${TEAM_SENDERS[activeSenderIdx].note} (${arrivedCount} signal${arrivedCount === 1 ? '' : 's'} received in the United Kingdom)`
+              : 'Tap any name above to transmit a live birthday signal from Ahmedabad to the United Kingdom.'}
           </div>
         </div>
       </div>

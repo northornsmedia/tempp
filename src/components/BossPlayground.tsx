@@ -15,7 +15,7 @@ interface BossPlaygroundProps {
 }
 
 const RANK_LEVELS = [
-  { threshold: 0, label: 'London Founder' },
+  { threshold: 0, label: 'United Kingdom Founder' },
   { threshold: 40, label: 'Creative Director' },
   { threshold: 80, label: 'Unstoppable Visionary' },
   { threshold: 100, label: 'Northons Sovereign' },
@@ -23,7 +23,7 @@ const RANK_LEVELS = [
 
 const ORACLE_LINES = [
   'Oracle: Northons Media is heading into its biggest, boldest chapter yet under your lead.',
-  'Oracle: Today’s birthday cake carries zero calories by London & Ahmedabad consensus.',
+  'Oracle: Today’s birthday cake carries zero calories by United Kingdom & Ahmedabad consensus.',
   'Oracle: Trust your sharpest creative instinct this month — it lands clean.',
   'Oracle: Expect clear skies, smooth launches, and effortless momentum all year.',
 ];
@@ -32,7 +32,7 @@ const DODGE_QUIPS = [
   'Open Revisions Inbox?',
   'Strict Birthday Moratorium',
   'Zero Feedback Loops Today',
-  'London HQ Closed for Cake',
+  'United Kingdom HQ Closed for Cake',
   'Inbox Locked for 24 Hours',
 ];
 
@@ -47,7 +47,7 @@ const GIFTS = [
     id: 'chill',
     label: 'Second Edition',
     title: '24-Hour Off-Grid Pass',
-    desc: 'Zero urgent pings from Ahmedabad. Full permission to unplug in London.',
+    desc: 'Zero urgent pings from Ahmedabad. Full permission to unplug in the United Kingdom.',
   },
   {
     id: 'luck',
@@ -140,7 +140,7 @@ export const BossPlayground: React.FC<BossPlaygroundProps> = ({
   const [dodge, setDodge] = useState({ x: 0, y: 0, quipIdx: 0 });
 
   const currentRank =
-    [...RANK_LEVELS].reverse().find((r) => aura >= r.threshold)?.label ?? 'London Founder';
+    [...RANK_LEVELS].reverse().find((r) => aura >= r.threshold)?.label ?? 'United Kingdom Founder';
 
   const boostAura = () => {
     playPopSound(soundEnabled);
@@ -163,7 +163,7 @@ export const BossPlayground: React.FC<BossPlaygroundProps> = ({
     launchConfetti(0.5, 0.55, 40);
     setToasts((t) => {
       const next = t + 1;
-      setStatusLine(`Toast #${next} raised from Ahmedabad to London.`);
+      setStatusLine(`Toast #${next} raised from Ahmedabad to the United Kingdom.`);
       return next;
     });
   };
@@ -251,7 +251,7 @@ export const BossPlayground: React.FC<BossPlaygroundProps> = ({
               </span>
               <span className="tile-metric">{toasts}</span>
             </span>
-            <span className="tile-label">Raise a London Toast</span>
+            <span className="tile-label">Raise a United Kingdom Toast</span>
             <span className="tile-hint">Tap for confetti &amp; chime</span>
           </button>
 

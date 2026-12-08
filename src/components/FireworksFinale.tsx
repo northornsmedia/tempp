@@ -130,7 +130,7 @@ export const FireworksFinale: React.FC<FireworksFinaleProps> = ({
           ref={skyRef}
           className="fireworks-canvas"
           onClick={handleSkyClick}
-          aria-label="Interactive London fireworks night sky, click anywhere to launch fireworks"
+          aria-label="Interactive United Kingdom fireworks night sky, click anywhere to launch fireworks"
         />
 
         {/* Delicate London Skyline Horizon (Big Ben, London Eye, The Shard, Gherkin) */}
@@ -158,13 +158,13 @@ export const FireworksFinale: React.FC<FireworksFinaleProps> = ({
         </svg>
 
         <div className="fireworks-overlay">
-          <span className="eyebrow-clean">London Sky · Click Anywhere</span>
+          <span className="eyebrow-clean">United Kingdom Sky · Click Anywhere</span>
           <h2 className="fireworks-title">To an Iconic Year Ahead, {bossName}</h2>
           <p className="fireworks-sub">
-            Click anywhere above the London skyline to launch fireworks ({burstCount} launched).
+            Click anywhere above the United Kingdom skyline to launch fireworks ({burstCount} launched).
           </p>
           <button type="button" className="btn-white" onClick={launchFinale}>
-            Launch London Finale
+            Launch United Kingdom Finale
           </button>
           <p className="team-signature">
             With love and respect — Aman, Hetanshi, Dhruva &amp; Kushraj · Northons Media, Ahmedabad

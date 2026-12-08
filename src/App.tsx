@@ -13,10 +13,10 @@ import {
 } from './utils/celebration';
 
 const CARLOS_HERO_LINES = [
-  'From Aman, Hetanshi, Dhruva & Kushraj in Ahmedabad — celebrating you across 7,202 kilometres in London.',
+  'From Aman, Hetanshi, Dhruva & Kushraj in Ahmedabad — celebrating you across 7,202 kilometres in the United Kingdom.',
   'Official Northons Media decree today: zero briefs, zero revisions, pure celebration, Carlos.',
   'Thank you for leading us with vision, calm, and unmistakable taste every single day.',
-  'Another trip around the sun — wishing you London-sized wins and effortless joy ahead, Carlos.',
+  'Another trip around the sun — wishing you massive wins across the United Kingdom and effortless joy ahead, Carlos.',
 ];
 
 function getFounderFullName(): string {
@@ -136,7 +136,7 @@ export function App() {
             </div>
             <h3 className="deal-card-title">To the Creative Compass</h3>
             <p className="deal-card-body">
-              Wishing you a year of effortless breakthroughs, bold creative work, and unforgettable wins in London, Carlos.
+              Wishing you a year of effortless breakthroughs, bold creative work, and unforgettable wins in the United Kingdom, Carlos.
             </p>
           </div>
         ),
@@ -166,7 +166,7 @@ export function App() {
             </div>
             <h3 className="deal-card-title">Miles Apart, One Vision</h3>
             <p className="deal-card-body">
-              From studio brainstorms in India to big launches in London — cheers to an iconic year ahead for Northons Media, Carlos.
+              From studio brainstorms in India to big launches in the United Kingdom — cheers to an iconic year ahead for Northons Media, Carlos.
             </p>
           </div>
         ),
@@ -181,7 +181,7 @@ export function App() {
             </div>
             <h3 className="deal-card-title">Zero Pings, All Cake</h3>
             <p className="deal-card-body">
-              May every pitch turn to gold, every espresso stay hot, and today bring pure celebration across London, Carlos.
+              May every pitch turn to gold, every espresso stay hot, and today bring pure celebration across the United Kingdom, Carlos.
             </p>
           </div>
         ),
@@ -248,7 +248,7 @@ export function App() {
 
         {tributeUnlocked && (
           <nav className="top-nav" aria-label="Page sections">
-            <a href="#bridge">London Link</a>
+            <a href="#bridge">United Kingdom</a>
             <a href="#cake">Wish</a>
             <a href="#vip">Suite</a>
             <a href="#cards">The Team</a>
@@ -307,7 +307,7 @@ export function App() {
           <p className="hero-kicker">
             {crownUnlocked
               ? `${founderName} · Royal Crest Edition`
-              : `${founderName} · Northons Media · London × Ahmedabad`}
+              : `${founderName} · Northons Media · United Kingdom × Ahmedabad`}
           </p>
           <h1 className="hero-title">
             Happy Birthday,
