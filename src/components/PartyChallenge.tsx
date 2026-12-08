@@ -126,13 +126,13 @@ export const PartyChallenge: React.FC<PartyChallengeProps> = ({
       <div className="section-inner">
         <div className="party-stage-card">
           <img
-            src="/party-guard.png"
+            src="/party-guard.gif"
             alt=""
             aria-hidden="true"
             className="party-side-cutout party-side-left"
           />
           <img
-            src="/party-guard.png"
+            src="/party-guard.gif"
             alt=""
             aria-hidden="true"
             className="party-side-cutout party-side-right"
