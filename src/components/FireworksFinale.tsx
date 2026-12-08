@@ -1,5 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { launchConfetti, playFireworkSound } from '../utils/celebration';
+import {
+  launchConfetti,
+  launchGlobalFireworksShow,
+  playFireworkSound,
+} from '../utils/celebration';
 
 interface FireworksFinaleProps {
   bossName: string;
@@ -24,8 +28,10 @@ export const FireworksFinale: React.FC<FireworksFinaleProps> = ({
   soundEnabled,
 }) => {
   const [burstCount, setBurstCount] = useState(0);
+  const [showRunning, setShowRunning] = useState(false);
   const skyRef = useRef<HTMLCanvasElement | null>(null);
   const sparksRef = useRef<Spark[]>([]);
+  const showTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     const canvas = skyRef.current;
@@ -79,6 +85,7 @@ export const FireworksFinale: React.FC<FireworksFinaleProps> = ({
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener('resize', resize);
+      if (showTimerRef.current !== null) window.clearTimeout(showTimerRef.current);
     };
   }, []);
 
@@ -115,12 +122,25 @@ export const FireworksFinale: React.FC<FireworksFinaleProps> = ({
     const canvas = skyRef.current;
     if (!canvas) return;
     const rect = canvas.getBoundingClientRect();
-    launchConfetti(0.5, 0.7, 100);
-    [0.2, 0.5, 0.8, 0.34, 0.66].forEach((xr, idx) => {
+
+    // Trigger 6 seconds of sky shots & fireworks across the whole website
+    launchGlobalFireworksShow(6000, soundEnabled);
+    launchConfetti(0.5, 0.5, 110);
+    setTimeout(() => launchConfetti(0.28, 0.45, 75), 1800);
+    setTimeout(() => launchConfetti(0.72, 0.45, 75), 3600);
+
+    setShowRunning(true);
+    if (showTimerRef.current !== null) window.clearTimeout(showTimerRef.current);
+    showTimerRef.current = window.setTimeout(() => setShowRunning(false), 6000);
+
+    // Keep the local horizon sky bursting over 6 seconds too
+    for (let wave = 0; wave < 12; wave++) {
       setTimeout(() => {
-        spawnFirework(rect.width * xr, rect.height * (0.24 + (idx % 2) * 0.22));
-      }, idx * 170);
-    });
+        const xr = 0.14 + Math.random() * 0.72;
+        const yr = 0.18 + Math.random() * 0.36;
+        spawnFirework(rect.width * xr, rect.height * yr);
+      }, wave * 480);
+    }
   };
 
   return (
@@ -164,7 +184,7 @@ export const FireworksFinale: React.FC<FireworksFinaleProps> = ({
             Click anywhere above the United Kingdom skyline to launch fireworks ({burstCount} launched).
           </p>
           <button type="button" className="btn-white" onClick={launchFinale}>
-            Launch United Kingdom Finale
+            {showRunning ? 'Fireworks Active (6s Show)...' : 'Launch United Kingdom Finale'}
           </button>
           <p className="team-signature">
             With love and respect — Aman, Hetanshi, Dhruva &amp; Kushraj · Northons Media, Ahmedabad

@@ -230,3 +230,24 @@ export function launchConfetti(
 
   listeners.forEach((fn) => fn(batch));
 }
+
+// --- Global Whole-Screen Fireworks Show Trigger ---
+export interface FireworksShowRequest {
+  durationMs: number;
+  soundEnabled: boolean;
+}
+
+type FireworksListener = (req: FireworksShowRequest) => void;
+const fireworksListeners = new Set<FireworksListener>();
+
+export function subscribeGlobalFireworks(fn: FireworksListener): () => void {
+  fireworksListeners.add(fn);
+  return () => fireworksListeners.delete(fn);
+}
+
+export function launchGlobalFireworksShow(
+  durationMs = 6000,
+  soundEnabled = true
+): void {
+  fireworksListeners.forEach((fn) => fn({ durationMs, soundEnabled }));
+}

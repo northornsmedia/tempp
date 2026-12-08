@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { LotusFlower } from './components/LotusFlower';
 import { ConfettiCanvas } from './components/ConfettiCanvas';
+import { GlobalFireworksCanvas } from './components/GlobalFireworksCanvas';
 import { BirthdayGameModal } from './components/BirthdayGameModal';
 import { LondonBridge } from './components/LondonBridge';
 import { BirthdayCake } from './components/BirthdayCake';
@@ -301,6 +302,7 @@ export function App() {
         onPause={() => setMusicPlaying(false)}
       />
       <ConfettiCanvas />
+      <GlobalFireworksCanvas />
       <BirthdayGameModal
         open={gameOpen}
         soundEnabled={soundEnabled}
