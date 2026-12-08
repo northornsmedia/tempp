@@ -41,8 +41,9 @@ const GIFTS: GiftItem[] = [
     id: 'aman',
     sender: 'Aman',
     title: 'Gift from Aman',
-    subtitle: 'Handpicked from Ahmedabad',
-    caption: 'Aman’s gift image is on the way — stay tuned!',
+    subtitle: 'Boss Level Unlocked',
+    image: '/gifts/aman-gift.jpg',
+    caption: 'Boss Level Unlocked! Wishing you endless caffeine and big wins — from Aman.',
   },
   {
     id: 'hetanshi',
