@@ -216,7 +216,7 @@ export const BossPlayground: React.FC<BossPlaygroundProps> = ({
       <div className="section-inner">
         <div className="section-head">
           <span className="eyebrow-clean">Executive Console</span>
-          <h2 className="section-title">Your Personal Suite, Sir</h2>
+          <h2 className="section-title">Your Personal Suite, Carlos</h2>
           <p className="section-subtitle">
             Every dial here belongs to you today — zero briefs, zero deadlines, full control.
           </p>

@@ -13,19 +13,19 @@ interface LondonBridgeProps {
 const TEAM_SENDERS = [
   {
     name: 'Aman',
-    note: 'Creative signal landed in London — wishing you a sharp, effortless year ahead, Sir.',
+    note: 'Creative signal landed in London — wishing you a sharp, effortless year ahead, Carlos.',
   },
   {
     name: 'Hetanshi',
-    note: 'Transmitted from Ahmedabad — thank you for raising the bar every single day, Sir.',
+    note: 'Transmitted from Ahmedabad — thank you for raising the bar every single day, Carlos.',
   },
   {
     name: 'Dhruva',
-    note: 'Express pulse arrived in London — zero revisions allowed today, Sir.',
+    note: 'Express pulse arrived in London — zero revisions allowed today, Carlos.',
   },
   {
     name: 'Kushraj',
-    note: '7,202 km covered in 0.8 seconds — raising a birthday toast to you from India, Sir.',
+    note: '7,202 km covered in 0.8 seconds — raising a birthday toast to you from India, Carlos.',
   },
 ];
 

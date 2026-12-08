@@ -77,7 +77,7 @@ const FAIL_ROASTS = [
   'Trapped in a "Quick 5-Minute Call" (Actual duration: 47 mins).',
   'Client asked to "make the logo 10% bigger and pop more."',
   'Someone sent a "final_final_v9_REAL.pdf" right at 5:59 PM.',
-  'Ambush by unsolicited Friday revisions — regroup and strike back, Sir.',
+  'Ambush by unsolicited Friday revisions — regroup and strike back, Carlos.',
 ];
 
 export const BirthdayGameModal: React.FC<BirthdayGameModalProps> = ({
@@ -97,7 +97,7 @@ export const BirthdayGameModal: React.FC<BirthdayGameModalProps> = ({
   const [shaking, setShaking] = useState(false);
   const [roundKey, setRoundKey] = useState(0);
   const [lastStatus, setLastStatus] = useState(
-    'Survive the Revision Storm — score 200 in 25s, Sir'
+    'Survive the Revision Storm — score 200 in 25s, Carlos'
   );
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -126,7 +126,7 @@ export const BirthdayGameModal: React.FC<BirthdayGameModalProps> = ({
     setTimeLeft(ROUND_SECONDS);
     setPhaseState('playing');
     setShaking(false);
-    setLastStatus('Survive the Revision Storm — score 200 in 25s, Sir');
+    setLastStatus('Survive the Revision Storm — score 200 in 25s, Carlos');
     setRoundKey((k) => k + 1);
   };
 
@@ -521,7 +521,7 @@ export const BirthdayGameModal: React.FC<BirthdayGameModalProps> = ({
             setLastStatus('3 traps hit — client revisions overwhelmed the studio');
           } else {
             setLastStatus(
-              `Trap hit (${ent.label}) — ${livesRef.current} ${livesRef.current === 1 ? 'life' : 'lives'} left, Sir`
+              `Trap hit (${ent.label}) — ${livesRef.current} ${livesRef.current === 1 ? 'life' : 'lives'} left, Carlos`
             );
           }
         } else {
@@ -561,9 +561,9 @@ export const BirthdayGameModal: React.FC<BirthdayGameModalProps> = ({
           } else {
             playPopSound(soundEnabled);
             if (scoreRef.current >= 140) {
-              setLastStatus('Closing in on 200 — sprint finish, Sir');
+              setLastStatus('Closing in on 200 — sprint finish, Carlos');
             } else if (scoreRef.current >= 70) {
-              setLastStatus('Deadline chaos rising — stay sharp, Sir');
+              setLastStatus('Deadline chaos rising — stay sharp, Carlos');
             }
           }
 
@@ -652,7 +652,7 @@ export const BirthdayGameModal: React.FC<BirthdayGameModalProps> = ({
               <span className="eyebrow-clean">
                 Master of Zero Revisions · {score} Points
               </span>
-              <h2 className="game-win-title">Tribute Unlocked, Sir</h2>
+              <h2 className="game-win-title">Tribute Unlocked, Carlos</h2>
               <p className="game-win-sub">
                 You dodged the revision storm with {timeLeft}s to spare. The full Northons Media birthday experience is open.
               </p>
@@ -667,7 +667,7 @@ export const BirthdayGameModal: React.FC<BirthdayGameModalProps> = ({
               <span className="eyebrow-clean">
                 Mission Intercepted · Score {score} (Best {bestScore})
               </span>
-              <h2 className="game-win-title">Revisions Caught Up, Sir</h2>
+              <h2 className="game-win-title">Revisions Caught Up, Carlos</h2>
               <p className="game-win-sub">{failReason}</p>
               <button type="button" className="btn-white" onClick={resetRound}>
                 Retry Challenge

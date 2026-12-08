@@ -12,11 +12,11 @@ import {
   playPopSound,
 } from './utils/celebration';
 
-const SIR_HERO_LINES = [
+const CARLOS_HERO_LINES = [
   'From Aman, Hetanshi, Dhruva & Kushraj in Ahmedabad — celebrating you across 7,202 kilometres in London.',
-  'Official Northons Media decree today: zero briefs, zero revisions, pure celebration, Sir.',
+  'Official Northons Media decree today: zero briefs, zero revisions, pure celebration, Carlos.',
   'Thank you for leading us with vision, calm, and unmistakable taste every single day.',
-  'Another trip around the sun — wishing you London-sized wins and effortless joy ahead, Sir.',
+  'Another trip around the sun — wishing you London-sized wins and effortless joy ahead, Carlos.',
 ];
 
 function getFounderFullName(): string {
@@ -110,7 +110,7 @@ export function App() {
   };
 
   useEffect(() => {
-    document.title = `Happy Birthday, Sir · ${founderName} · Northons Media`;
+    document.title = `Happy Birthday, ${founderName} · Northons Media`;
   }, [founderName]);
 
   useEffect(() => {
@@ -127,7 +127,7 @@ export function App() {
   const dealCards = useMemo<DealCard[]>(
     () => [
       {
-        label: 'Birthday note from Aman to Sir',
+        label: 'Birthday note from Aman to Carlos',
         content: (
           <div className="deal-card-face">
             <div className="deal-card-top">
@@ -136,13 +136,13 @@ export function App() {
             </div>
             <h3 className="deal-card-title">To the Creative Compass</h3>
             <p className="deal-card-body">
-              Wishing you a year of effortless breakthroughs, bold creative work, and unforgettable wins in London, Sir.
+              Wishing you a year of effortless breakthroughs, bold creative work, and unforgettable wins in London, Carlos.
             </p>
           </div>
         ),
       },
       {
-        label: 'Birthday note from Hetanshi to Sir',
+        label: 'Birthday note from Hetanshi to Carlos',
         content: (
           <div className="deal-card-face">
             <div className="deal-card-top">
@@ -151,13 +151,13 @@ export function App() {
             </div>
             <h3 className="deal-card-title">Leading With Warmth</h3>
             <p className="deal-card-body">
-              Thank you for trusting our craft, keeping standards sky-high, and always backing the team. Happy Birthday, Sir.
+              Thank you for trusting our craft, keeping standards sky-high, and always backing the team. Happy Birthday, Carlos.
             </p>
           </div>
         ),
       },
       {
-        label: 'Birthday note from Dhruva to Sir',
+        label: 'Birthday note from Dhruva to Carlos',
         content: (
           <div className="deal-card-face">
             <div className="deal-card-top">
@@ -166,13 +166,13 @@ export function App() {
             </div>
             <h3 className="deal-card-title">Miles Apart, One Vision</h3>
             <p className="deal-card-body">
-              From studio brainstorms in India to big launches in London — cheers to an iconic year ahead for Northons Media, Sir.
+              From studio brainstorms in India to big launches in London — cheers to an iconic year ahead for Northons Media, Carlos.
             </p>
           </div>
         ),
       },
       {
-        label: 'Birthday note from Kushraj to Sir',
+        label: 'Birthday note from Kushraj to Carlos',
         content: (
           <div className="deal-card-face">
             <div className="deal-card-top">
@@ -181,7 +181,7 @@ export function App() {
             </div>
             <h3 className="deal-card-title">Zero Pings, All Cake</h3>
             <p className="deal-card-body">
-              May every pitch turn to gold, every espresso stay hot, and today bring pure celebration across London, Sir.
+              May every pitch turn to gold, every espresso stay hot, and today bring pure celebration across London, Carlos.
             </p>
           </div>
         ),
@@ -193,7 +193,7 @@ export function App() {
   const handleCelebrateClick = () => {
     setHeroPulse(true);
     setTimeout(() => setHeroPulse(false), 450);
-    setQuipIdx((i) => (i + 1) % SIR_HERO_LINES.length);
+    setQuipIdx((i) => (i + 1) % CARLOS_HERO_LINES.length);
     playPopSound(soundEnabled);
     ensureMusicPlaying();
     setGameOpen(true);
@@ -299,7 +299,7 @@ export function App() {
             type="button"
             className="hero-portrait-btn"
             onClick={handleCelebrateClick}
-            title="Tap to celebrate Sir"
+            title="Tap to celebrate Carlos"
             aria-label="Portrait of Carlos Northon — tap to launch celebration"
           >
             <img src="/sir.jpg" alt="Carlos Northon" className="hero-portrait-img" />
@@ -311,17 +311,17 @@ export function App() {
           </p>
           <h1 className="hero-title">
             Happy Birthday,
-            <span className="hero-name"> Sir</span>
+            <span className="hero-name"> Carlos</span>
           </h1>
           <p
             className="hero-quip"
             onClick={() => {
               playPopSound(soundEnabled);
-              setQuipIdx((i) => (i + 1) % SIR_HERO_LINES.length);
+              setQuipIdx((i) => (i + 1) % CARLOS_HERO_LINES.length);
             }}
             title="Click for another tribute"
           >
-            {SIR_HERO_LINES[quipIdx]}
+            {CARLOS_HERO_LINES[quipIdx]}
           </p>
 
           <div className="hero-cta-row">
@@ -344,10 +344,10 @@ export function App() {
 
       {tributeUnlocked && (
         <main className="main-flow">
-          <LondonBridge bossName="Sir" soundEnabled={soundEnabled} />
-          <BirthdayCake bossName="Sir" soundEnabled={soundEnabled} />
+          <LondonBridge bossName="Carlos" soundEnabled={soundEnabled} />
+          <BirthdayCake bossName="Carlos" soundEnabled={soundEnabled} />
           <BossPlayground
-            bossName="Sir"
+            bossName="Carlos"
             soundEnabled={soundEnabled}
             crownUnlocked={crownUnlocked}
             onUnlockCrown={() => setCrownUnlocked(true)}
@@ -366,13 +366,13 @@ export function App() {
             footroom={0.07}
           >
             <div className="cd-backdrop-header">
-              <h2 className="section-title">From the Four of Us, Sir</h2>
+              <h2 className="section-title">From the Four of Us, Carlos</h2>
               <p className="cd-backdrop-sub">
                 Scroll to deal personal birthday notes from Aman, Hetanshi, Dhruva &amp; Kushraj.
               </p>
             </div>
           </CardDeal>
-          <FireworksFinale bossName="Sir" soundEnabled={soundEnabled} />
+          <FireworksFinale bossName="Carlos" soundEnabled={soundEnabled} />
         </main>
       )}
     </div>
