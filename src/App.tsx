@@ -326,7 +326,7 @@ export function App() {
           <nav className="top-nav" aria-label="Page sections">
             <a href="#bridge">United Kingdom</a>
             <a href="#cake">Wish</a>
-            <a href="#vip">Suite</a>
+            <a href="#vip">Gifts</a>
             <a href="#cards">The Team</a>
             <a href="#office">Together</a>
             <a href="#fireworks">Skyline</a>

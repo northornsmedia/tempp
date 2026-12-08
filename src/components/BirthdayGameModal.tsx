@@ -222,13 +222,13 @@ export const BirthdayGameModal: React.FC<BirthdayGameModalProps> = ({
           ? h * (0.25 + Math.random() * 0.56)
           : h + r + Math.random() * 18;
 
-      const speedBoost = 1 + escalation * 0.65;
+      const speedBoost = 1 + escalation * 0.28;
       const speedX = isParcel
-        ? (fromLeft ? 1 : -1) * (3.6 + Math.random() * 1.6)
-        : (Math.random() - 0.5) * 1.45 * speedBoost;
+        ? (fromLeft ? 1 : -1) * (2.3 + Math.random() * 1.0)
+        : (Math.random() - 0.5) * 0.95 * speedBoost;
       const speedY = isParcel
-        ? (Math.random() - 0.5) * 0.8
-        : -(2.1 + Math.random() * 1.55) * speedBoost;
+        ? (Math.random() - 0.5) * 0.5
+        : -(1.35 + Math.random() * 0.95) * speedBoost;
 
       entitiesRef.current.push({
         id: nextIdRef.current++,
@@ -242,9 +242,9 @@ export const BirthdayGameModal: React.FC<BirthdayGameModalProps> = ({
         label,
         quip,
         rot: (Math.random() - 0.5) * 0.4,
-        vRot: (Math.random() - 0.5) * 0.035,
-        wobbleAmp: isParcel ? 0.4 : 0.9 + Math.random() * 1.4,
-        wobbleFreq: 0.004 + Math.random() * 0.004,
+        vRot: (Math.random() - 0.5) * 0.022,
+        wobbleAmp: isParcel ? 0.25 : 0.6 + Math.random() * 0.85,
+        wobbleFreq: 0.0028 + Math.random() * 0.0026,
         phase: Math.random() * Math.PI * 2,
       });
     };
@@ -381,7 +381,7 @@ export const BirthdayGameModal: React.FC<BirthdayGameModalProps> = ({
       const w = rect.width;
       const h = rect.height;
       const elapsedSec = (now - startTimeRef.current) / 1000;
-      const spawnInterval = Math.max(290, 440 - elapsedSec * 6);
+      const spawnInterval = Math.max(380, 560 - elapsedSec * 6);
 
       ctx.clearRect(0, 0, w, h);
 

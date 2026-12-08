@@ -2,7 +2,6 @@ import React, { useRef, useState } from 'react';
 import {
   launchConfetti,
   playFanfareSound,
-  playPopSound,
   playStampSound,
 } from '../utils/celebration';
 
@@ -12,20 +11,6 @@ interface BossPlaygroundProps {
   crownUnlocked: boolean;
   onUnlockCrown: () => void;
 }
-
-const RANK_LEVELS = [
-  { threshold: 0, label: 'United Kingdom Founder' },
-  { threshold: 40, label: 'Creative Director' },
-  { threshold: 80, label: 'Unstoppable Visionary' },
-  { threshold: 100, label: 'Northons Sovereign' },
-];
-
-const ORACLE_LINES = [
-  'Oracle: Northons Media is heading into its biggest, boldest chapter yet under your lead.',
-  'Oracle: Today’s birthday cake carries zero calories by United Kingdom & Ahmedabad consensus.',
-  'Oracle: Trust your sharpest creative instinct this month — it lands clean.',
-  'Oracle: Expect clear skies, smooth launches, and effortless momentum all year.',
-];
 
 interface GiftItem {
   id: string;
@@ -71,39 +56,6 @@ const GIFTS: GiftItem[] = [
   },
 ];
 
-function IconBolt() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />
-    </svg>
-  );
-}
-
-function IconGlass() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M8 22h8M12 15v7M6 3h12l-1.5 7.5a4.5 4.5 0 0 1-9 0L6 3z" />
-    </svg>
-  );
-}
-
-function IconMoon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
-    </svg>
-  );
-}
-
-function IconCompass() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <circle cx="12" cy="12" r="9" />
-      <polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5" />
-    </svg>
-  );
-}
-
 function GiftSvg({ open }: { open: boolean }) {
   if (!open) {
     return (
@@ -131,66 +83,10 @@ export const BossPlayground: React.FC<BossPlaygroundProps> = ({
   crownUnlocked,
   onUnlockCrown,
 }) => {
-  const [aura, setAura] = useState(25);
-  const [toasts, setToasts] = useState(0);
-  const [zenMode, setZenMode] = useState(false);
-  const [oracleIdx, setOracleIdx] = useState(0);
   const [openedGifts, setOpenedGifts] = useState<Record<string, boolean>>({});
   const [activeGift, setActiveGift] = useState<GiftItem | null>(null);
   const [boxStage, setBoxStage] = useState<'opening' | 'revealed'>('opening');
   const giftTimerRef = useRef<number | null>(null);
-  const [statusLine, setStatusLine] = useState(
-    `Studio controls unlocked for ${bossName} — tap any tile below.`
-  );
-
-  const currentRank =
-    [...RANK_LEVELS].reverse().find((r) => aura >= r.threshold)?.label ?? 'United Kingdom Founder';
-
-  const boostAura = () => {
-    playPopSound(soundEnabled);
-    setAura((prev) => {
-      const next = prev >= 100 ? 25 : Math.min(100, prev + 25);
-      if (next === 100) {
-        launchConfetti(0.5, 0.48, 85);
-        playFanfareSound(soundEnabled);
-        setStatusLine(`Peak aura unlocked — ${bossName} at 100% Northons Sovereign energy.`);
-      } else {
-        launchConfetti(0.35, 0.52, 30);
-        setStatusLine(`Founder aura boosted to ${next}%.`);
-      }
-      return next;
-    });
-  };
-
-  const clinkToast = () => {
-    playPopSound(soundEnabled);
-    launchConfetti(0.5, 0.55, 40);
-    setToasts((t) => {
-      const next = t + 1;
-      setStatusLine(`Toast #${next} raised from Ahmedabad to the United Kingdom.`);
-      return next;
-    });
-  };
-
-  const toggleZen = () => {
-    playStampSound(soundEnabled);
-    setZenMode((prev) => {
-      const next = !prev;
-      setStatusLine(
-        next
-          ? 'Sanctuary mode active — zero work pings for the rest of your birthday.'
-          : 'Sanctuary mode paused — celebration continues.'
-      );
-      return next;
-    });
-  };
-
-  const spinOracle = () => {
-    playPopSound(soundEnabled);
-    const next = (oracleIdx + 1) % ORACLE_LINES.length;
-    setOracleIdx(next);
-    setStatusLine(ORACLE_LINES[next]);
-  };
 
   const openGift = (gift: GiftItem) => {
     if (giftTimerRef.current !== null) {
@@ -203,13 +99,11 @@ export const BossPlayground: React.FC<BossPlaygroundProps> = ({
     }
     setActiveGift(gift);
     setBoxStage('opening');
-    setStatusLine(`Opening ${gift.title}...`);
 
     giftTimerRef.current = window.setTimeout(() => {
       setBoxStage('revealed');
       playFanfareSound(soundEnabled);
       launchConfetti(0.5, 0.45, 95);
-      setStatusLine(`Unwrapped ${gift.title} — ${gift.caption}`);
     }, 580);
   };
 
@@ -225,100 +119,34 @@ export const BossPlayground: React.FC<BossPlaygroundProps> = ({
     <section className="section-block playground-section" id="vip">
       <div className="section-inner">
         <div className="section-head">
-          <span className="eyebrow-clean">Executive Console</span>
-          <h2 className="section-title">Your Personal Suite, Carlos</h2>
+          <span className="eyebrow-clean">Team Surprises</span>
+          <h2 className="section-title">Unwrap Your Gifts, {bossName}</h2>
           <p className="section-subtitle">
-            Every dial here belongs to you today — zero briefs, zero deadlines, full control.
+            Tap any gift box from Aman, Hetanshi, Dhruva &amp; Kushraj to open your surprise.
           </p>
         </div>
 
-        {/* Clean Borderless Status Readout */}
-        <div className="console-readout" role="status" aria-live="polite">
-          <span className="console-dot" aria-hidden="true" />
-          <span className="console-text">{statusLine}</span>
-        </div>
-
-        {/* Borderless Luminous Tiles */}
-        <div className="control-grid">
-          <button type="button" className="control-tile" onClick={boostAura}>
-            <span className="tile-top">
-              <span className="tile-icon">
-                <IconBolt />
-              </span>
-              <span className="tile-metric">{aura}%</span>
-            </span>
-            <span className="tile-label">Boost Founder Aura</span>
-            <span className="tile-hint">{currentRank}</span>
-            <div className="meter-track" aria-hidden="true">
-              <div className="meter-fill" style={{ width: `${aura}%` }} />
-            </div>
-          </button>
-
-          <button type="button" className="control-tile" onClick={clinkToast}>
-            <span className="tile-top">
-              <span className="tile-icon">
-                <IconGlass />
-              </span>
-              <span className="tile-metric">{toasts}</span>
-            </span>
-            <span className="tile-label">Raise a United Kingdom Toast</span>
-            <span className="tile-hint">Tap for confetti &amp; chime</span>
-          </button>
-
-          <button
-            type="button"
-            className={`control-tile ${zenMode ? 'is-active-tile' : ''}`}
-            onClick={toggleZen}
-            aria-pressed={zenMode}
-          >
-            <span className="tile-top">
-              <span className="tile-icon">
-                <IconMoon />
-              </span>
-              <span className="tile-metric">{zenMode ? 'Active' : 'Ready'}</span>
-            </span>
-            <span className="tile-label">Sanctuary Mode</span>
-            <span className="tile-hint">
-              {zenMode ? 'Work noise silenced' : 'Mute all distractions'}
-            </span>
-          </button>
-
-          <button type="button" className="control-tile" onClick={spinOracle}>
-            <span className="tile-top">
-              <span className="tile-icon">
-                <IconCompass />
-              </span>
-              <span className="tile-metric">0{oracleIdx + 1}</span>
-            </span>
-            <span className="tile-label">Northons Oracle</span>
-            <span className="tile-hint">Next year-ahead reading</span>
-          </button>
-        </div>
-
         {/* 4 Unwrappable Teammate Gifts */}
-        <div className="awards-wrap">
-          <h3 className="awards-heading">Unwrap Your Gifts</h3>
-          <div className="gifts-grid gifts-grid-four">
-            {GIFTS.map((gift) => {
-              const isOpen = !!openedGifts[gift.id];
-              return (
-                <button
-                  key={gift.id}
-                  type="button"
-                  className={`gift-box ${isOpen ? 'is-unwrapped' : ''}`}
-                  onClick={() => openGift(gift)}
-                >
-                  <span className="gift-icon">
-                    <GiftSvg open={isOpen} />
-                  </span>
-                  <span className="gift-title">{gift.title}</span>
-                  <span className="gift-cta">
-                    {isOpen ? 'View Gift Again' : 'Tap to unwrap'}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+        <div className="gifts-grid gifts-grid-four">
+          {GIFTS.map((gift) => {
+            const isOpen = !!openedGifts[gift.id];
+            return (
+              <button
+                key={gift.id}
+                type="button"
+                className={`gift-box ${isOpen ? 'is-unwrapped' : ''}`}
+                onClick={() => openGift(gift)}
+              >
+                <span className="gift-icon">
+                  <GiftSvg open={isOpen} />
+                </span>
+                <span className="gift-title">{gift.title}</span>
+                <span className="gift-cta">
+                  {isOpen ? 'View Gift Again' : 'Tap to unwrap'}
+                </span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
