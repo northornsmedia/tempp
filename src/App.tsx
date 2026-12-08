@@ -302,7 +302,7 @@ export function App() {
             title="Tap to celebrate Carlos"
             aria-label="Portrait of Carlos Northon — tap to launch celebration"
           >
-            <img src="/sir.jpg" alt="Carlos Northon" className="hero-portrait-img" />
+            <img src="/carlos.jpg" alt="Carlos Northon" className="hero-portrait-img" />
           </button>
           <p className="hero-kicker">
             {crownUnlocked

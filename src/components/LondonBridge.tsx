@@ -124,7 +124,7 @@ export const LondonBridge: React.FC<LondonBridgeProps> = ({
                 <stop offset="0%" stopColor="#3b8bff" stopOpacity="0.32" />
                 <stop offset="100%" stopColor="#00014d" stopOpacity="0" />
               </radialGradient>
-              <clipPath id="london-sir-clip">
+              <clipPath id="london-carlos-clip">
                 <circle cx="160" cy="128" r="18" />
               </clipPath>
             </defs>
@@ -186,17 +186,17 @@ export const LondonBridge: React.FC<LondonBridgeProps> = ({
               />
             )}
 
-            {/* London Node with Sir's portrait */}
+            {/* London Node with Carlos's portrait */}
             <circle cx="160" cy="128" r="24" fill="#ffffff" opacity="0.16" />
             <circle cx="160" cy="128" r="20" fill="#ffd166" opacity="0.35" />
             <image
-              href="/sir.jpg"
+              href="/carlos.jpg"
               x="142"
               y="108"
               width="36"
               height="38"
               preserveAspectRatio="xMidYMin slice"
-              clipPath="url(#london-sir-clip)"
+              clipPath="url(#london-carlos-clip)"
             />
             <text x="160" y="92" textAnchor="middle" className="map-city-title">
               LONDON
