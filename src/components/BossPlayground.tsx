@@ -65,8 +65,9 @@ const GIFTS: GiftItem[] = [
     id: 'kushraj',
     sender: 'Kushraj',
     title: 'Gift from Kushraj',
-    subtitle: 'Special birthday drop',
-    caption: 'Kushraj’s gift image is on the way — stay tuned!',
+    subtitle: 'Live Birthday Performance',
+    image: '/gifts/kushraj-gift.jpg',
+    caption: 'Who needs a wrapped box when Kushraj can dance for you, Carlos!',
   },
 ];
 
