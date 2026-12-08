@@ -1,0 +1,382 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { LotusFlower } from './components/LotusFlower';
+import { ConfettiCanvas } from './components/ConfettiCanvas';
+import { BirthdayGameModal } from './components/BirthdayGameModal';
+import { LondonBridge } from './components/LondonBridge';
+import { BirthdayCake } from './components/BirthdayCake';
+import { BossPlayground } from './components/BossPlayground';
+import { CardDeal, type DealCard } from './components/CardDeal';
+import { FireworksFinale } from './components/FireworksFinale';
+import {
+  launchConfetti,
+  playPopSound,
+} from './utils/celebration';
+
+const SIR_HERO_LINES = [
+  'From Aman, Hetanshi, Dhruva & Kushraj in Ahmedabad — celebrating you across 7,202 kilometres in London.',
+  'Official Northons Media decree today: zero briefs, zero revisions, pure celebration, Sir.',
+  'Thank you for leading us with vision, calm, and unmistakable taste every single day.',
+  'Another trip around the sun — wishing you London-sized wins and effortless joy ahead, Sir.',
+];
+
+function getFounderFullName(): string {
+  if (typeof window === 'undefined') return 'Carlos Northon';
+  const params = new URLSearchParams(window.location.search);
+  return params.get('name')?.trim() || 'Carlos Northon';
+}
+
+function SoundIcon({ muted }: { muted: boolean }) {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+      {muted ? (
+        <path d="M22 9l-6 6M16 9l6 6" />
+      ) : (
+        <path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14" />
+      )}
+    </svg>
+  );
+}
+
+function CrestIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M3 18h18M4 15l2-9 6 5 6-5 2 9H4z" />
+    </svg>
+  );
+}
+
+function MusicIcon() {
+  return (
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M9 18V5l12-2v13" />
+      <circle cx="6" cy="18" r="3" />
+      <circle cx="18" cy="16" r="3" />
+    </svg>
+  );
+}
+
+export function App() {
+  const [founderName] = useState<string>(getFounderFullName);
+  const [soundEnabled, setSoundEnabled] = useState(true);
+  const [musicPlaying, setMusicPlaying] = useState(false);
+  const [quipIdx, setQuipIdx] = useState(0);
+  const [heroPulse, setHeroPulse] = useState(false);
+  const [crownUnlocked, setCrownUnlocked] = useState(false);
+  const [heroVisible, setHeroVisible] = useState(true);
+  const [gameOpen, setGameOpen] = useState(false);
+  const [tributeUnlocked, setTributeUnlocked] = useState(false);
+  const heroRef = useRef<HTMLElement | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const userPausedRef = useRef(false);
+
+  const ensureMusicPlaying = () => {
+    const audio = audioRef.current;
+    if (!audio || !soundEnabled || userPausedRef.current) return;
+    audio.volume = 0.58;
+    if (audio.paused) {
+      audio.play().catch(() => {});
+    }
+  };
+
+  const toggleMusic = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (audio.paused) {
+      userPausedRef.current = false;
+      if (!soundEnabled) setSoundEnabled(true);
+      audio.volume = 0.58;
+      audio.play().catch(() => {});
+    } else {
+      userPausedRef.current = true;
+      audio.pause();
+    }
+  };
+
+  const toggleSound = () => {
+    setSoundEnabled((prev) => {
+      const next = !prev;
+      const audio = audioRef.current;
+      if (audio) {
+        if (!next) {
+          audio.pause();
+        } else if (!userPausedRef.current && tributeUnlocked) {
+          audio.volume = 0.58;
+          audio.play().catch(() => {});
+        }
+      }
+      return next;
+    });
+  };
+
+  useEffect(() => {
+    document.title = `Happy Birthday, Sir · ${founderName} · Northons Media`;
+  }, [founderName]);
+
+  useEffect(() => {
+    const el = heroRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => setHeroVisible(entry.isIntersecting),
+      { rootMargin: '80px' }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  const dealCards = useMemo<DealCard[]>(
+    () => [
+      {
+        label: 'Birthday note from Aman to Sir',
+        content: (
+          <div className="deal-card-face">
+            <div className="deal-card-top">
+              <span className="deal-card-tag">01 · Aman</span>
+              <span className="deal-card-city">Ahmedabad</span>
+            </div>
+            <h3 className="deal-card-title">To the Creative Compass</h3>
+            <p className="deal-card-body">
+              Wishing you a year of effortless breakthroughs, bold creative work, and unforgettable wins in London, Sir.
+            </p>
+          </div>
+        ),
+      },
+      {
+        label: 'Birthday note from Hetanshi to Sir',
+        content: (
+          <div className="deal-card-face">
+            <div className="deal-card-top">
+              <span className="deal-card-tag">02 · Hetanshi</span>
+              <span className="deal-card-city">Ahmedabad</span>
+            </div>
+            <h3 className="deal-card-title">Leading With Warmth</h3>
+            <p className="deal-card-body">
+              Thank you for trusting our craft, keeping standards sky-high, and always backing the team. Happy Birthday, Sir.
+            </p>
+          </div>
+        ),
+      },
+      {
+        label: 'Birthday note from Dhruva to Sir',
+        content: (
+          <div className="deal-card-face">
+            <div className="deal-card-top">
+              <span className="deal-card-tag">03 · Dhruva</span>
+              <span className="deal-card-city">Ahmedabad</span>
+            </div>
+            <h3 className="deal-card-title">Miles Apart, One Vision</h3>
+            <p className="deal-card-body">
+              From studio brainstorms in India to big launches in London — cheers to an iconic year ahead for Northons Media, Sir.
+            </p>
+          </div>
+        ),
+      },
+      {
+        label: 'Birthday note from Kushraj to Sir',
+        content: (
+          <div className="deal-card-face">
+            <div className="deal-card-top">
+              <span className="deal-card-tag">04 · Kushraj</span>
+              <span className="deal-card-city">Ahmedabad</span>
+            </div>
+            <h3 className="deal-card-title">Zero Pings, All Cake</h3>
+            <p className="deal-card-body">
+              May every pitch turn to gold, every espresso stay hot, and today bring pure celebration across London, Sir.
+            </p>
+          </div>
+        ),
+      },
+    ],
+    []
+  );
+
+  const handleCelebrateClick = () => {
+    setHeroPulse(true);
+    setTimeout(() => setHeroPulse(false), 450);
+    setQuipIdx((i) => (i + 1) % SIR_HERO_LINES.length);
+    playPopSound(soundEnabled);
+    ensureMusicPlaying();
+    setGameOpen(true);
+  };
+
+  const handleGameClose = () => {
+    setGameOpen(false);
+    if (tributeUnlocked) {
+      setTimeout(() => {
+        document.getElementById('bridge')?.scrollIntoView({ behavior: 'smooth' });
+      }, 120);
+    }
+  };
+
+  const handleLotusTap = () => {
+    setHeroPulse(true);
+    setTimeout(() => setHeroPulse(false), 550);
+    launchConfetti(0.5, 0.45, 60);
+    playPopSound(soundEnabled);
+    ensureMusicPlaying();
+  };
+
+  return (
+    <div className="site-shell">
+      <audio
+        ref={audioRef}
+        src="/happy-birthday-carlos.mp3"
+        loop
+        preload="auto"
+        onPlay={() => setMusicPlaying(true)}
+        onPause={() => setMusicPlaying(false)}
+      />
+      <ConfettiCanvas />
+      <BirthdayGameModal
+        open={gameOpen}
+        soundEnabled={soundEnabled}
+        targetScore={200}
+        onClose={handleGameClose}
+        onUnlock={() => setTributeUnlocked(true)}
+      />
+
+      {/* Minimal Borderless Top Bar */}
+      <header className="top-bar">
+        <a href="#hero" className="brand-mark">
+          {crownUnlocked && (
+            <span className="brand-crest">
+              <CrestIcon />
+            </span>
+          )}
+          <span>Northons Media</span>
+        </a>
+
+        {tributeUnlocked && (
+          <nav className="top-nav" aria-label="Page sections">
+            <a href="#bridge">London Link</a>
+            <a href="#cake">Wish</a>
+            <a href="#vip">Suite</a>
+            <a href="#cards">The Team</a>
+            <a href="#fireworks">Skyline</a>
+          </nav>
+        )}
+
+        <div className="top-actions">
+          <button
+            type="button"
+            className={`sound-toggle ${musicPlaying ? 'is-music-live' : ''}`}
+            onClick={toggleMusic}
+            aria-pressed={musicPlaying}
+            title="Play or pause Happy Birthday Carlos song"
+          >
+            <MusicIcon />
+            <span>{musicPlaying ? 'Song Playing' : 'Play Song'}</span>
+          </button>
+          <button
+            type="button"
+            className="sound-toggle"
+            onClick={toggleSound}
+            aria-pressed={soundEnabled}
+            title="Toggle celebration sound"
+          >
+            <SoundIcon muted={!soundEnabled} />
+            <span>{soundEnabled ? 'Sound' : 'Muted'}</span>
+          </button>
+        </div>
+      </header>
+
+      {/* HERO STAGE: Animated Blue Lotus (upright on mobile, 90° rotated on desktop) */}
+      <section ref={heroRef} className="hero-stage" id="hero">
+        <div
+          className={`hero-lotus-frame ${heroPulse ? 'is-pulsing' : ''}`}
+          onClick={handleLotusTap}
+          title="Tap the lotus to bloom"
+        >
+          <div className={`lotus-stage ${heroVisible ? '' : 'is-paused'}`}>
+            <LotusFlower />
+          </div>
+        </div>
+
+        <div className="hero-scrim" aria-hidden="true" />
+
+        <div className="hero-content">
+          <button
+            type="button"
+            className="hero-portrait-btn"
+            onClick={handleCelebrateClick}
+            title="Tap to celebrate Sir"
+            aria-label="Portrait of Carlos Northon — tap to launch celebration"
+          >
+            <img src="/sir.jpg" alt="Carlos Northon" className="hero-portrait-img" />
+          </button>
+          <p className="hero-kicker">
+            {crownUnlocked
+              ? `${founderName} · Royal Crest Edition`
+              : `${founderName} · Northons Media · London × Ahmedabad`}
+          </p>
+          <h1 className="hero-title">
+            Happy Birthday,
+            <span className="hero-name"> Sir</span>
+          </h1>
+          <p
+            className="hero-quip"
+            onClick={() => {
+              playPopSound(soundEnabled);
+              setQuipIdx((i) => (i + 1) % SIR_HERO_LINES.length);
+            }}
+            title="Click for another tribute"
+          >
+            {SIR_HERO_LINES[quipIdx]}
+          </p>
+
+          <div className="hero-cta-row">
+            <button type="button" className="btn-white" onClick={handleCelebrateClick}>
+              Launch Celebration
+            </button>
+            {tributeUnlocked && (
+              <a href="#bridge" className="btn-ghost">
+                Explore the Tribute
+              </a>
+            )}
+          </div>
+          {!tributeUnlocked && (
+            <p className="hero-lock-hint">
+              Score 200 in 25 seconds to survive the Revision Storm and unlock the tribute
+            </p>
+          )}
+        </div>
+      </section>
+
+      {tributeUnlocked && (
+        <main className="main-flow">
+          <LondonBridge bossName="Sir" soundEnabled={soundEnabled} />
+          <BirthdayCake bossName="Sir" soundEnabled={soundEnabled} />
+          <BossPlayground
+            bossName="Sir"
+            soundEnabled={soundEnabled}
+            crownUnlocked={crownUnlocked}
+            onUnlockCrown={() => setCrownUnlocked(true)}
+          />
+          <CardDeal
+            id="cards"
+            cards={dealCards}
+            columns={2}
+            aspect={0.58}
+            radius={22}
+            length={2.5}
+            tint="#1d62fc"
+            tintInk="#ffffff"
+            curl={88}
+            headroom={0.26}
+            footroom={0.07}
+          >
+            <div className="cd-backdrop-header">
+              <h2 className="section-title">From the Four of Us, Sir</h2>
+              <p className="cd-backdrop-sub">
+                Scroll to deal personal birthday notes from Aman, Hetanshi, Dhruva &amp; Kushraj.
+              </p>
+            </div>
+          </CardDeal>
+          <FireworksFinale bossName="Sir" soundEnabled={soundEnabled} />
+        </main>
+      )}
+    </div>
+  );
+}
+
+export default App;
