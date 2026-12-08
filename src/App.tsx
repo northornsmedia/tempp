@@ -187,14 +187,36 @@ export function App() {
       {
         label: 'Birthday note from Hetanshi to Carlos',
         content: (
-          <div className="deal-card-face">
+          <div className="deal-card-face deal-card-face--poem">
             <div className="deal-card-top">
               <span className="deal-card-tag">02 · Hetanshi</span>
               <span className="deal-card-city">Ahmedabad</span>
             </div>
-            <h3 className="deal-card-title">Leading With Warmth</h3>
-            <p className="deal-card-body">
-              Thank you for trusting our craft, keeping standards sky-high, and always backing the team. Happy Birthday, Carlos.
+            <h3 className="deal-card-title deal-card-title--compact">
+              Happy Birthday, Carlos!
+            </h3>
+            <div className="deal-card-poem">
+              <p>
+                Meow, meow, hip hip hooray,
+                <br />
+                Wishing you a truly wonderful birthday!
+                <br />
+                A brilliant leader with a vision so bright,
+                <br />
+                May your year ahead bring endless delight.
+              </p>
+              <p>
+                Leave the meetings and emails for now,
+                <br />
+                Enjoy your cake and take a bow!
+                <br />
+                Here’s to success, happiness and dreams coming true,
+                <br />
+                With lots of purrs and birthday wishes just for you!
+              </p>
+            </div>
+            <p className="deal-card-poem-close">
+              Have a paws-itively amazing birthday! Meow, meow!
             </p>
           </div>
         ),
@@ -403,14 +425,14 @@ export function App() {
             id="cards"
             cards={dealCards}
             columns={2}
-            aspect={0.58}
+            aspect={0.66}
             radius={22}
             length={2.5}
             tint="#1d62fc"
             tintInk="#ffffff"
             curl={88}
-            headroom={0.26}
-            footroom={0.07}
+            headroom={0.23}
+            footroom={0.05}
           >
             <div className="cd-backdrop-header">
               <h2 className="section-title">From the Four of Us, Carlos</h2>
