@@ -1066,7 +1066,33 @@ body {
   border-radius: 12px;
   cursor: pointer;
   box-shadow: 0 10px 26px rgba(201, 24, 74, 0.35);
-  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition:
+    left 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.18s ease;
+}
+
+.btn-danger-dodge.is-roaming {
+  position: fixed;
+  z-index: 48;
+  box-shadow: 0 18px 42px rgba(201, 24, 74, 0.55);
+}
+
+.btn-recall {
+  border: none;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--ink-primary);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.86rem;
+  padding: 9px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-recall:hover {
+  background: rgba(255, 255, 255, 0.22);
 }
 
 .awards-wrap {

@@ -177,9 +177,9 @@ export function App() {
               <span className="deal-card-tag">01 · Aman</span>
               <span className="deal-card-city">Ahmedabad</span>
             </div>
-            <h3 className="deal-card-title">To the Creative Compass</h3>
+            <h3 className="deal-card-title">No Hotfixes Today</h3>
             <p className="deal-card-body">
-              Wishing you a year of effortless breakthroughs, bold creative work, and unforgettable wins in the United Kingdom, Carlos.
+              Happy Birthday, Sir! Thank you for always backing our wildest builds and keeping the vision sharp. Today’s official status: zero bugs, zero deploys, pure celebration!
             </p>
           </div>
         ),

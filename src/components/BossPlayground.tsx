@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   launchConfetti,
   playBoingSound,
@@ -137,7 +137,13 @@ export const BossPlayground: React.FC<BossPlaygroundProps> = ({
   const [statusLine, setStatusLine] = useState(
     `Studio controls unlocked for ${bossName} — tap any tile below.`
   );
-  const [dodge, setDodge] = useState({ x: 0, y: 0, quipIdx: 0 });
+  const [dodge, setDodge] = useState({
+    escaped: false,
+    x: 24,
+    y: 120,
+    quipIdx: 0,
+  });
+  const dodgeBtnRef = useRef<HTMLButtonElement | null>(null);
 
   const currentRank =
     [...RANK_LEVELS].reverse().find((r) => aura >= r.threshold)?.label ?? 'United Kingdom Founder';
@@ -204,11 +210,40 @@ export const BossPlayground: React.FC<BossPlaygroundProps> = ({
 
   const triggerDodge = () => {
     playBoingSound(soundEnabled);
-    const x = Math.round((Math.random() - 0.5) * 96);
-    const y = Math.round((Math.random() - 0.5) * 28);
+    const rect = dodgeBtnRef.current?.getBoundingClientRect();
+    const bw = Math.max(rect?.width ?? 230, 230);
+    const bh = Math.max(rect?.height ?? 46, 46);
+    const minX = 20;
+    const maxX = Math.max(minX, window.innerWidth - bw - 20);
+    const minY = 78;
+    const maxY = Math.max(minY, window.innerHeight - bh - 24);
+
+    const curX = rect?.left ?? dodge.x;
+    const curY = rect?.top ?? dodge.y;
+
+    let bestX = minX;
+    let bestY = minY;
+    let bestDist = -1;
+    for (let attempt = 0; attempt < 8; attempt++) {
+      const cx = Math.round(minX + Math.random() * (maxX - minX));
+      const cy = Math.round(minY + Math.random() * (maxY - minY));
+      const dist = Math.hypot(cx - curX, cy - curY);
+      if (dist > bestDist) {
+        bestDist = dist;
+        bestX = cx;
+        bestY = cy;
+      }
+      if (dist >= 200) break;
+    }
+
     const nextQuip = (dodge.quipIdx + 1) % DODGE_QUIPS.length;
-    setDodge({ x, y, quipIdx: nextQuip });
+    setDodge({ escaped: true, x: bestX, y: bestY, quipIdx: nextQuip });
     setStatusLine(DODGE_QUIPS[nextQuip]);
+  };
+
+  const resetDodge = () => {
+    setDodge({ escaped: false, x: 24, y: 120, quipIdx: 0 });
+    setStatusLine('Revisions Inbox returned — still locked for your birthday, Carlos.');
   };
 
   return (
@@ -285,17 +320,29 @@ export const BossPlayground: React.FC<BossPlaygroundProps> = ({
           </button>
         </div>
 
-        {/* Playful Dodging Button (no dashed border box, just clean glow zone) */}
+        {/* Playful Full-Screen Dodging Button */}
         <div className="danger-zone">
-          <span className="danger-note">Birthday protocol active — try clicking this:</span>
+          <span className="danger-note">
+            {dodge.escaped
+              ? 'Revisions Inbox is currently fleeing across your whole screen.'
+              : 'Birthday protocol active — try clicking or hovering this:'}
+          </span>
+          {dodge.escaped && (
+            <button type="button" className="btn-recall" onClick={resetDodge}>
+              Call It Back
+            </button>
+          )}
           <button
+            ref={dodgeBtnRef}
             type="button"
-            className="btn-danger-dodge"
+            className={`btn-danger-dodge ${dodge.escaped ? 'is-roaming' : ''}`}
             onMouseEnter={triggerDodge}
             onClick={triggerDodge}
-            style={{
-              transform: `translate(${dodge.x}px, ${dodge.y}px)`,
-            }}
+            style={
+              dodge.escaped
+                ? { left: `${dodge.x}px`, top: `${dodge.y}px` }
+                : undefined
+            }
           >
             {DODGE_QUIPS[dodge.quipIdx]}
           </button>
