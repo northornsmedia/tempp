@@ -1634,6 +1634,14 @@ body {
   color: var(--deal-mute, #283f82);
 }
 
+.deal-card-body--compact {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: clamp(0.76rem, 2.8cqw, 0.92rem);
+  line-height: 1.42;
+}
+
 .deal-card-face--poem {
   padding: clamp(14px, 3cqw, 22px);
   gap: 6px;

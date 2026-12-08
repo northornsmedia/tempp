@@ -239,15 +239,22 @@ export function App() {
       {
         label: 'Birthday note from Kushraj to Carlos',
         content: (
-          <div className="deal-card-face">
+          <div className="deal-card-face deal-card-face--poem">
             <div className="deal-card-top">
               <span className="deal-card-tag">04 · Kushraj</span>
               <span className="deal-card-city">Ahmedabad</span>
             </div>
-            <h3 className="deal-card-title">Zero Pings, All Cake</h3>
-            <p className="deal-card-body">
-              May every pitch turn to gold, every espresso stay hot, and today bring pure celebration across the United Kingdom, Carlos.
-            </p>
+            <h3 className="deal-card-title deal-card-title--compact">
+              Steady Leadership, Great Year
+            </h3>
+            <div className="deal-card-body deal-card-body--compact">
+              <p>
+                Happy birthday, Carlos! Thank you for your steady leadership, clear direction, and support across the team. Wishing you a great day and a strong year ahead.
+              </p>
+              <p>
+                Wishing you a fantastic day filled with good food and a great year ahead.
+              </p>
+            </div>
           </div>
         ),
       },
