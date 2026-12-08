@@ -8,6 +8,7 @@ import { BossPlayground } from './components/BossPlayground';
 import { CardDeal, type DealCard } from './components/CardDeal';
 import { OfficeVision } from './components/OfficeVision';
 import { FireworksFinale } from './components/FireworksFinale';
+import { PartyChallenge } from './components/PartyChallenge';
 import {
   launchConfetti,
   playPopSound,
@@ -450,6 +451,7 @@ export function App() {
           </CardDeal>
           <OfficeVision soundEnabled={soundEnabled} />
           <FireworksFinale bossName="Carlos" soundEnabled={soundEnabled} />
+          <PartyChallenge bossName="Carlos" soundEnabled={soundEnabled} />
         </main>
       )}
     </div>

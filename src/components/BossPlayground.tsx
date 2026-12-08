@@ -1,7 +1,6 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   launchConfetti,
-  playBoingSound,
   playFanfareSound,
   playPopSound,
   playStampSound,
@@ -26,14 +25,6 @@ const ORACLE_LINES = [
   'Oracle: Today’s birthday cake carries zero calories by United Kingdom & Ahmedabad consensus.',
   'Oracle: Trust your sharpest creative instinct this month — it lands clean.',
   'Oracle: Expect clear skies, smooth launches, and effortless momentum all year.',
-];
-
-const DODGE_QUIPS = [
-  'Open Revisions Inbox?',
-  'Too Slow — Party Owed!',
-  'Nice Try — Catch Me First!',
-  'Strict Birthday Moratorium',
-  'Nope — Still Owe Us A Party!',
 ];
 
 interface GiftItem {
@@ -149,16 +140,6 @@ export const BossPlayground: React.FC<BossPlaygroundProps> = ({
   const [statusLine, setStatusLine] = useState(
     `Studio controls unlocked for ${bossName} — tap any tile below.`
   );
-  const [dodge, setDodge] = useState({
-    escaped: false,
-    x: 24,
-    y: 120,
-    quipIdx: 0,
-    attempts: 0,
-    surrendered: false,
-  });
-  const dodgeBtnRef = useRef<HTMLButtonElement | null>(null);
-  const lastDodgeAtRef = useRef(0);
 
   const currentRank =
     [...RANK_LEVELS].reverse().find((r) => aura >= r.threshold)?.label ?? 'United Kingdom Founder';
@@ -238,101 +219,6 @@ export const BossPlayground: React.FC<BossPlaygroundProps> = ({
     setActiveGift(null);
   };
 
-  const attemptsRef = useRef(0);
-  const quipIdxRef = useRef(0);
-  const evadeRef = useRef<(cx?: number, cy?: number) => void>(() => {});
-
-  const evadeFrom = (cursorX?: number, cursorY?: number) => {
-    const now = performance.now();
-    if (now - lastDodgeAtRef.current < 110) return;
-    lastDodgeAtRef.current = now;
-
-    playBoingSound(soundEnabled);
-    const rect = dodgeBtnRef.current?.getBoundingClientRect();
-    const bw = Math.max(rect?.width ?? 230, 230);
-    const bh = Math.max(rect?.height ?? 46, 46);
-    const minX = 20;
-    const maxX = Math.max(minX, window.innerWidth - bw - 20);
-    const minY = 78;
-    const maxY = Math.max(minY, window.innerHeight - bh - 24);
-
-    const avoidX = cursorX ?? (rect ? rect.left + rect.width / 2 : dodge.x);
-    const avoidY = cursorY ?? (rect ? rect.top + rect.height / 2 : dodge.y);
-
-    let bestX = minX;
-    let bestY = minY;
-    let bestDist = -1;
-    for (let attempt = 0; attempt < 12; attempt++) {
-      const cx = Math.round(minX + Math.random() * (maxX - minX));
-      const cy = Math.round(minY + Math.random() * (maxY - minY));
-      const dist = Math.hypot(cx + bw / 2 - avoidX, cy + bh / 2 - avoidY);
-      if (dist > bestDist) {
-        bestDist = dist;
-        bestX = cx;
-        bestY = cy;
-      }
-      if (dist >= 320) break;
-    }
-
-    const nextQuip = (quipIdxRef.current + 1) % DODGE_QUIPS.length;
-    const nextAttempts = attemptsRef.current + 1;
-    quipIdxRef.current = nextQuip;
-    attemptsRef.current = nextAttempts;
-
-    setStatusLine(
-      `${DODGE_QUIPS[nextQuip]} (${nextAttempts} dodge${nextAttempts === 1 ? '' : 's'})`
-    );
-    setDodge({
-      escaped: true,
-      x: bestX,
-      y: bestY,
-      quipIdx: nextQuip,
-      attempts: nextAttempts,
-      surrendered: false,
-    });
-  };
-
-  evadeRef.current = evadeFrom;
-
-  // Repel BEFORE the cursor ever reaches the red tab (within 95px proximity)
-  useEffect(() => {
-    const onPointerMove = (e: PointerEvent) => {
-      if (e.pointerType === 'touch') return;
-      const btn = dodgeBtnRef.current;
-      if (!btn) return;
-      const rect = btn.getBoundingClientRect();
-      // Only trigger when the button is currently visible inside the viewport
-      if (rect.bottom < 70 || rect.top > window.innerHeight - 10) return;
-
-      const dx = Math.max(rect.left - e.clientX, 0, e.clientX - rect.right);
-      const dy = Math.max(rect.top - e.clientY, 0, e.clientY - rect.bottom);
-      const dist = Math.hypot(dx, dy);
-
-      if (dist < 95) {
-        evadeRef.current(e.clientX, e.clientY);
-      }
-    };
-
-    window.addEventListener('pointermove', onPointerMove, { passive: true });
-    return () => window.removeEventListener('pointermove', onPointerMove);
-  }, []);
-
-  const acceptPartyBet = () => {
-    playFanfareSound(soundEnabled);
-    launchConfetti(0.5, 0.55, 110);
-    setDodge({
-      escaped: false,
-      x: 24,
-      y: 120,
-      quipIdx: 0,
-      attempts: dodge.attempts,
-      surrendered: true,
-    });
-    setStatusLine(
-      `Deal sealed! ${bossName} owes Aman, Hetanshi, Dhruva & Kushraj a birthday party.`
-    );
-  };
-
   return (
     <section className="section-block playground-section" id="vip">
       <div className="section-inner">
@@ -404,40 +290,6 @@ export const BossPlayground: React.FC<BossPlaygroundProps> = ({
             </span>
             <span className="tile-label">Northons Oracle</span>
             <span className="tile-hint">Next year-ahead reading</span>
-          </button>
-        </div>
-
-        {/* Party Challenge: Pre-cursor proximity fleeing button */}
-        <div className="danger-zone">
-          <span className="danger-note">
-            {dodge.surrendered
-              ? `Deal sealed after ${dodge.attempts} misses — party officially on ${bossName}!`
-              : dodge.escaped
-                ? `Party Challenge (${dodge.attempts} misses): catch the red tab or you owe us a party!`
-                : 'Party Challenge: get your cursor onto the red tab — if you miss, you owe us a party!'}
-          </span>
-          {dodge.escaped && dodge.attempts >= 3 && (
-            <button type="button" className="btn-recall" onClick={acceptPartyBet}>
-              Fine, I’ll Give the Party
-            </button>
-          )}
-          <button
-            ref={dodgeBtnRef}
-            type="button"
-            className={`btn-danger-dodge ${dodge.escaped ? 'is-roaming' : ''}`}
-            onMouseEnter={(e) => evadeFrom(e.clientX, e.clientY)}
-            onPointerDown={(e) => {
-              e.preventDefault();
-              evadeFrom(e.clientX, e.clientY);
-            }}
-            onClick={(e) => evadeFrom(e.clientX, e.clientY)}
-            style={
-              dodge.escaped
-                ? { left: `${dodge.x}px`, top: `${dodge.y}px` }
-                : undefined
-            }
-          >
-            {DODGE_QUIPS[dodge.quipIdx]}
           </button>
         </div>
 
