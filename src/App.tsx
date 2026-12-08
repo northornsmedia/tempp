@@ -100,7 +100,7 @@ export function App() {
       if (audio) {
         if (!next) {
           audio.pause();
-        } else if (!userPausedRef.current && tributeUnlocked) {
+        } else if (!userPausedRef.current) {
           audio.volume = 0.58;
           audio.play().catch(() => {});
         }
@@ -108,6 +108,48 @@ export function App() {
       return next;
     });
   };
+
+  // Attempt immediate autoplay on website open; if browser blocks unmuted autoplay,
+  // start seamlessly on the very first touch, click, or key press anywhere on the page.
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio.volume = 0.58;
+
+    let cleaned = false;
+    const unlockEvents = ['pointerdown', 'touchstart', 'keydown'] as const;
+
+    const cleanup = () => {
+      if (cleaned) return;
+      cleaned = true;
+      unlockEvents.forEach((ev) => window.removeEventListener(ev, onFirstGesture, true));
+    };
+
+    const onFirstGesture = (e: Event) => {
+      const target = e.target as HTMLElement | null;
+      if (target?.closest('[data-music-toggle], [data-sound-toggle]')) {
+        cleanup();
+        return;
+      }
+      if (!userPausedRef.current && audio.paused) {
+        audio.volume = 0.58;
+        audio.play().then(cleanup).catch(() => {});
+      } else {
+        cleanup();
+      }
+    };
+
+    audio
+      .play()
+      .then(() => cleanup())
+      .catch(() => {
+        unlockEvents.forEach((ev) =>
+          window.addEventListener(ev, onFirstGesture, { capture: true, passive: true })
+        );
+      });
+
+    return cleanup;
+  }, []);
 
   useEffect(() => {
     document.title = `Happy Birthday, ${founderName} · Northons Media`;
@@ -221,6 +263,7 @@ export function App() {
       <audio
         ref={audioRef}
         src="/happy-birthday-carlos.mp3"
+        autoPlay
         loop
         preload="auto"
         onPlay={() => setMusicPlaying(true)}
@@ -259,6 +302,7 @@ export function App() {
         <div className="top-actions">
           <button
             type="button"
+            data-music-toggle="true"
             className={`sound-toggle ${musicPlaying ? 'is-music-live' : ''}`}
             onClick={toggleMusic}
             aria-pressed={musicPlaying}
@@ -269,6 +313,7 @@ export function App() {
           </button>
           <button
             type="button"
+            data-sound-toggle="true"
             className="sound-toggle"
             onClick={toggleSound}
             aria-pressed={soundEnabled}
